@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unit Converter</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+    .unit { background: white; padding: 30px; border-radius: 16px; width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    input, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ddd; }
+    #result { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="unit">
+    <h3>Length Converter</h3>
+    <input type="number" id="value" placeholder="Value" value="1" oninput="convert()">
+    <select id="from" onchange="convert()">
+      <option value="m">Meter</option>
+      <option value="cm">Centimeter</option>
+      <option value="km">Kilometer</option>
+      <option value="in">Inch</option>
+      <option value="ft">Feet</option>
+    </select>
+    <select id="to" onchange="convert()">
+      <option value="cm">Centimeter</option>
+      <option value="m" selected>Meter</option>
+      <option value="km">Kilometer</option>
+      <option value="in">Inch</option>
+      <option value="ft">Feet</option>
+    </select>
+    <p id="result">1 m = 100 cm</p>
+  </div>
+  <script>
+    const factors = { m:1, cm:0.01, km:1000, in:0.0254, ft:0.3048 };
+    function convert() {
+      const val = parseFloat(document.getElementById('value').value) || 0;
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      const result = val * factors[from] / factors[to];
+      document.getElementById('result').textContent = `${val} ${from} = ${result.toFixed(4)} ${to}`;
+    }
+    convert();
+  </script>
+</body>
+</html>
